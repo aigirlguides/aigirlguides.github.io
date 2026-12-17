@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Girl Guides Directory: AI Girlfriend App Rankings, Reviews &amp; Guides</title>
+<meta name="description" content="A filterable directory of AI Girl Guides: AI girlfriend app scores and prices, category rankings, reviews, and guides to memory, voice, billing and privacy. 18+.">
+<meta name="rating" content="adult">
+<meta name="theme-color" content="#0c0710">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI Girl Guides">
+<meta property="og:title" content="AI Girl Guides Directory">
+<meta property="og:description" content="AI girlfriend app scores, prices, reviews and privacy guides on one page. 18+.">
+<!-- If your address is not aigirlguides.github.io, change it in the next two lines. -->
+<meta property="og:url" content="https://aigirlguides.github.io/">
+<meta property="og:image" content="https://aigirlguides.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --bg: #0c0710; --surface: #150d1a; --raised: #21142a;
+    --text: #f8f1f5; --muted: #cdbfc9; --faint: #a08f9c;
+    --line: #33223c; --accent: #f0357f; --link: #ff8fbd; --gold: #e9c48b;
+    --radius: 10px;
+    --font: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 var(--font); }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  :focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+  button, input { font: inherit; }
+  [hidden] { display: none !important; }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 16px; }
+  .skip { position: absolute; left: -9999px; }
+  .skip:focus { left: 16px; top: 8px; z-index: 20; background: var(--surface); padding: 6px 10px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+  .site-header { border-bottom: 1px solid var(--line); }
+  .site-header .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; }
+  .brand { display: flex; align-items: center; gap: 9px; color: var(--text); font-weight: 700; }
+  .brand:hover { text-decoration: none; }
+  .site-header nav { display: flex; gap: 18px; font-size: 14px; }
+  .site-header nav a { color: var(--muted); padding: 8px 0; }
+
+  main { padding-top: 40px; }
+  h1 { font-size: 36px; line-height: 1.15; letter-spacing: -.02em; margin: 0 0 12px; text-wrap: balance; }
+  h2 { font-size: 22px; letter-spacing: -.01em; margin: 0; }
+  .lede { font-size: 18px; color: var(--muted); margin: 0; max-width: 60ch; }
+
+  /* Picture tiles */
+  .start { margin-top: 28px; }
+  .tile { display: grid; grid-template-columns: 5fr 3fr; align-items: center; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--text); }
+  .tile:hover { text-decoration: none; border-color: var(--accent); }
+  .tile img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+  .tile-text { padding: 28px; }
+  .tile-text strong { display: block; font-size: 22px; margin-bottom: 4px; }
+  .tile-text strong::after { content: " \2192"; color: var(--link); }
+  .tile-text span { font-size: 16px; color: var(--muted); }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin-top: 16px; }
+  .stat { background: var(--surface); padding: 14px 18px; color: var(--text); }
+  .stat:hover { background: var(--raised); text-decoration: none; }
+  .stat b { display: block; font-size: 24px; line-height: 1.2; }
+  .stat span { font-size: 13px; color: var(--muted); }
+
+  /* Score table */
+  .scoreboard { margin-top: 48px; }
+  .table-box { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); margin-top: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 11px 16px; border-bottom: 1px solid var(--line); }
+  tbody tr:last-child > * { border-bottom: 0; }
+  tbody tr:hover { background: var(--raised); }
+  thead th { font-size: 13px; font-weight: 500; color: var(--muted); white-space: nowrap; }
+  thead button { background: none; border: 0; padding: 4px 0; color: inherit; cursor: pointer; }
+  thead button:hover, [aria-sort] button { color: var(--text); }
+  thead button::after { content: " \2195"; color: var(--faint); }
+  [aria-sort=ascending] button::after { content: " \2191"; color: var(--link); }
+  [aria-sort=descending] button::after { content: " \2193"; color: var(--link); }
+  tbody th { font-weight: 600; white-space: nowrap; }
+  .score { font-weight: 700; } td { color: var(--muted); } td.score { color: var(--text); }
+  .note { font-size: 13px; color: var(--faint); margin: 8px 0 0; }
+
+  /* Directory */
+  .jump { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line); margin-top: 48px; }
+  .jump .wrap { display: flex; align-items: center; gap: 12px; }
+  .links { display: flex; overflow-x: auto; scrollbar-width: none; flex: 1; min-width: 0; }
+  .links a { color: var(--muted); font-size: 14px; padding: 13px 10px; white-space: nowrap; }
+  .links a:first-child { padding-left: 0; }
+  .links a:hover { color: var(--text); }
+  .filter { width: 220px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--text); font-size: 14px; }
+  .filter::placeholder { color: var(--faint); }
+  .filter-meta { font-size: 14px; color: var(--muted); margin: 16px 0 0; }
+  .filter-meta:empty { display: none; }
+  .group { padding-top: 48px; scroll-margin-top: 24px; }
+  .group-head { display: flex; align-items: baseline; justify-content: space-between; }
+  .count { font-size: 14px; color: var(--faint); }
+  .group-note { font-size: 15px; color: var(--muted); margin: 4px 0 16px; max-width: 70ch; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+  .card { display: flex; flex-direction: column; gap: 4px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: 14px 16px; color: var(--text); }
+  .card:hover { text-decoration: none; border-color: var(--accent); }
+  .card b { font-weight: 600; font-size: 15px; line-height: 1.35; }
+  .card span { font-size: 14px; color: var(--muted); }
+  .card small { font-size: 13px; color: var(--gold); margin-top: auto; padding-top: 4px; }
+
+  footer { border-top: 1px solid var(--line); margin-top: 72px; padding: 24px 0 40px; font-size: 13px; color: var(--muted); }
+  footer p { margin: 4px 0; max-width: 75ch; }
+
+  dialog { max-width: 400px; width: calc(100% - 32px); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--text); padding: 28px; }
+  dialog::backdrop { background: #0c0710f7; }
+  dialog p { color: var(--muted); margin: 10px 0 20px; }
+  dialog button, dialog a { display: block; width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--line); text-align: center; color: var(--text); }
+  dialog button { background: var(--accent); border-color: var(--accent); color: #1d0410; font-weight: 700; cursor: pointer; margin-bottom: 10px; }
+
+  @media (max-width: 760px) {
+    .tile { grid-template-columns: 1fr; }
+    .tile-text { padding: 16px 18px 18px; }
+    .stats { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 600px) {
+    main { padding-top: 28px; }
+    h1 { font-size: 29px; } .lede { font-size: 16px; }
+    .jump .wrap { flex-direction: column-reverse; align-items: stretch; gap: 0; padding-top: 10px; }
+    .filter { width: 100%; font-size: 16px; }
+    .group { scroll-margin-top: 70px; }
+    .cards { grid-template-columns: 1fr; }
+    th, td { padding: 11px 9px; }
+    .best { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#directory">Skip to the directory</a>
+
+<dialog id="gate" aria-labelledby="gate-title">
+  <h2 id="gate-title">Are you 18 or older?</h2>
+  <p>This directory covers AI girlfriend apps and links to adult content. You must be 18, or the age of majority where you live.</p>
+  <button id="enter" type="button">I am 18 or older</button>
+  <a href="https://www.google.com/">Leave</a>
+</dialog>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="favicon.svg" width="26" height="26" alt="">AI Girl Guides</a>
+    <nav aria-label="Main"><a href="#scores">Scores</a><a href="https://aigirlguides.com/">Main site</a><a id="github" href="https://github.com/23nnipualserhiienko-debug">GitHub</a></nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+  <h1>AI girlfriend apps, scored and sorted</h1>
+  <p class="lede">The AI Girl Guides directory: rankings, reviews and plain-English guides for adults choosing an AI companion.</p>
+
+  <div class="start">
+    <a class="tile" href="https://aigirlguides.com/products">
+      <img src="companion-screen.webp" width="1440" height="960" alt="Blonde woman at a desk, reaching toward a glowing screen">
+      <div class="tile-text"><strong>All reviews</strong><span>Every reviewed app with features, pricing and a mark out of 10.</span></div>
+    </a>
+  </div>
+
+  <div class="stats">
+    <a class="stat" href="https://aigirlguides.com/products"><b>95</b><span>apps reviewed</span></a>
+    <a class="stat" href="#rankings"><b>6</b><span>app categories</span></a>
+    <a class="stat" href="#guides"><b>18</b><span>blog articles</span></a>
+    <a class="stat" href="https://aigirlguides.com/about-our-authors"><b>3</b><span>named reviewers</span></a>
+  </div>
+
+  <section class="scoreboard" id="scores">
+    <h2>Top apps by score</h2>
+    <div class="table-box">
+      <table id="table">
+        <thead><tr>
+          <th scope="col">App</th>
+          <th scope="col" aria-sort="descending"><button type="button" data-key="score">Score</button></th>
+          <th scope="col"><button type="button" data-key="price">Per month</button></th>
+          <th scope="col">Free tier</th>
+          <th scope="col" class="best">Best for</th>
+        </tr></thead>
+        <!-- One <tr> per app. data-score and data-price drive the sorting. -->
+        <tbody>
+          <tr data-score="9.5" data-price="12.99"><th scope="row"><a href="https://aigirlguides.com/products/candy-ai">Candy AI</a></th><td class="score">9.5</td><td>$12.99</td><td>No</td><td class="best">Realistic conversation</td></tr>
+          <tr data-score="9.4" data-price="12.99"><th scope="row"><a href="https://aigirlguides.com/products/ourdream-ai">OurDream AI</a></th><td class="score">9.4</td><td>$12.99</td><td>Yes</td><td class="best">Chat plus images and video</td></tr>
+          <tr data-score="9.3" data-price=""><th scope="row"><a href="https://aigirlguides.com/products/joi-ai">JOI AI</a></th><td class="score">9.3</td><td>Freemium</td><td>Yes</td><td class="best">Voice-led companions</td></tr>
+          <tr data-score="9.3" data-price="12.99"><th scope="row"><a href="https://aigirlguides.com/products/lovescape">Lovescape</a></th><td class="score">9.3</td><td>$12.99</td><td>Yes</td><td class="best">Story-driven romance</td></tr>
+          <tr data-score="9.2" data-price="10.99"><th scope="row"><a href="https://aigirlguides.com/products/nectar-ai">Nectar AI</a></th><td class="score">9.2</td><td>$10.99</td><td>Yes</td><td class="best">Consistent characters</td></tr>
+          <tr data-score="9.2" data-price="9.99"><th scope="row"><a href="https://aigirlguides.com/products/golove-ai">Golove AI</a></th><td class="score">9.2</td><td>$9.99</td><td>Yes</td><td class="best">Quick setup on mobile</td></tr>
+          <tr data-score="9.1" data-price="9.99"><th scope="row"><a href="https://aigirlguides.com/products/soulgen">Soulgen</a></th><td class="score">9.1</td><td>$9.99</td><td>No</td><td class="best">Text-to-image control</td></tr>
+          <tr data-score="9.1" data-price="5.99"><th scope="row"><a href="https://aigirlguides.com/products/promptchan">Promptchan</a></th><td class="score">9.1</td><td>$5.99</td><td>Yes</td><td class="best">Mixed art styles</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Scores and prices as published on aigirlguides.com, December 2026. Check the app before you pay.</p>
+  </section>
+</div>
+
+<nav class="jump" aria-label="Directory sections">
+  <div class="wrap">
+    <div class="links"><a href="#rankings">Rankings</a><a href="#companions">Companions</a><a href="#roleplay">Roleplay</a><a href="#images">Image tools</a><a href="#guides">Guides</a><a href="#about">About</a></div>
+    <label class="sr" for="filter">Filter the directory</label>
+    <input class="filter" id="filter" type="search" autocomplete="off" placeholder="Filter, e.g. memory">
+  </div>
+</nav>
+
+<!-- To add an entry, copy any <a class="card"> line. Counts update by themselves. -->
+<div class="wrap" id="directory">
+<p class="filter-meta" id="meta" role="status"></p>
+<section class="group" id="rankings">
+  <div class="group-head"><h2>Rankings</h2><span class="count"></span></div>
+  <p class="group-note">Start here if you know what kind of app you want.</p>
+  <div class="cards">
+    <a class="card" href="https://aigirlguides.com/ai-sex-chat"><b>AI chat companions</b><span>Chat companions compared on realism, memory, privacy and price.</span></a>
+    <a class="card" href="https://aigirlguides.com/ai-sex-bot"><b>AI texting bots</b><span>Texting bots compared on personality, memory and free tiers.</span></a>
+    <a class="card" href="https://aigirlguides.com/ai-sex-app"><b>All-in-one AI apps</b><span>Chat, photos and voice in one app, for iOS, Android and web.</span></a>
+    <a class="card" href="https://aigirlguides.com/ai-sex-generator"><b>AI image generators</b><span>Custom photos and stories, ranked on quality and prompt control.</span></a>
+    <a class="card" href="https://aigirlguides.com/ai-sex-roleplay"><b>AI roleplay</b><span>Character depth, memory and scenario control.</span></a>
+    <a class="card" href="https://aigirlguides.com/ai-sex-dolls"><b>Robotic companions</b><span>Physical robots compared with virtual companions.</span></a>
+    <a class="card" href="https://aigirlguides.com/best-sex-ai-apps-android"><b>Best for Android</b><span>The shortlist for Android phones.</span></a>
+    <a class="card" href="https://aigirlguides.com/best-sex-ai-apps-ios"><b>Best for iOS</b><span>The shortlist for iPhone and iPad.</span></a>
+    <a class="card" href="https://aigirlguides.com/best-ai-waifu-tools"><b>AI waifu matcher</b><span>Rate what matters to you and get an anime companion to fit.</span></a>
+    <a class="card" href="https://aigirlguides.com/best-flirty-ai"><b>Personality matcher</b><span>Weigh price, voice and character to find a match.</span></a>
+    <a class="card" href="https://aigirlguides.com/top-intimate-ai"><b>Close companion matcher</b><span>Weigh voice, memory and price to find a match.</span></a>
+  </div>
+</section>
+
+<section class="group" id="companions">
+  <div class="group-head"><h2>Companion reviews</h2><span class="count"></span></div>
+  <p class="group-note">Apps built around one ongoing partner.</p>
+  <div class="cards">
+    <a class="card" href="https://aigirlguides.com/products/dreamgf"><b>DreamGF</b><span>Build a partner from a blank slate.</span><small>9.2 / 10</small></a>
+    <a class="card" href="https://aigirlguides.com/products/nomi-ai"><b>Nomi AI</b><span>Characters that hold on to your history over weeks.</span><small>9.0 / 10</small></a>
+    <a class="card" href="https://aigirlguides.com/products/kindroid"><b>Kindroid</b><span>Deep customization, long-term memory and voice calls.</span><small>8.7 / 10</small></a>
+    <a class="card" href="https://aigirlguides.com/products/fantasygf"><b>FantasyGF</b><span>A detailed builder with a companion that remembers.</span><small>8.7 / 10</small></a>
+    <a class="card" href="https://aigirlguides.com/products/mydreamcompanion-ai"><b>MyDreamCompanion AI</b><span>Set looks and personality before the first message.</span><small>8.7 / 10</small></a>
+    <a class="card" href="https://aigirlguides.com/products/muah-ai"><b>Muah AI</b><span>Text chat, live voice calls and photos in one app.</span><small>8.6 / 10</small></a>
+    <a class="card" href="https://aigirlguides.com/products/kupid-ai"><b>Kupid AI</b><span>Cinematic stories with a hand-picked cast.</span><small>8.5 / 10</small></a>
+    <a class="card" href="https://aigirlguides.com/products/eva-ai"><b>EVA AI</b><span>A mobile-first companion with voice.</span><small>8.3 / 10</small></a>
+    <a class="card" href="https://aigirlguides.com/products/replika"><b>Replika</b><span>One of the earliest companions, focused on emotional support.</span><small>8.2 / 10</small></a>
+  </div>
+</section>
+
+<section class="group" id="roleplay">
+  <div class="group-head"><h2>Roleplay reviews</h2><span class="count"></span></div>
+  <p class="group-note">Character libraries and tools for longer stories.</p>
+  <div class="cards">
+    <a class="card" href="https://aigirlguides.com/products/janitor-ai"><b>Janitor AI</b><span>A large library of community-made characters.</span><small>8.9 / 10</small></a>
+    <a class="card" href="https://aigirlguides.com/products/crushon-ai"><b>CrushOn AI</b><span>Light filtering and a choice of models.</span><small>8.8 / 10</small></a>
+    <a class="card" href="https://aigirlguides.com/products/spicychat"><b>SpicyChat</b><span>Thousands of community bots and a generous free plan.</span><small>8.8 / 10</small></a>
+    <a class="card" href="https://aigirlguides.com/products/joyland"><b>Joyland AI</b><span>Voiced characters with scene backdrops.</span><small>8.1 / 10</small></a>
+    <a class="card" href="https://aigirlguides.com/products/caveduck"><b>Caveduck</b><span>Fine control over how a character reasons and recalls.</span><small>8.0 / 10</small></a>
+    <a class="card" href="https://aigirlguides.com/products/tavern-ai"><b>Tavern AI</b><span>A front end for people who bring their own model.</span><small>7.9 / 10</small></a>
+  </div>
+</section>
+
+<section class="group" id="images">
+  <div class="group-head"><h2>Image tool reviews</h2><span class="count"></span></div>
+  <p class="group-note">Generators for realistic and anime-style characters.</p>
+  <div class="cards">
+    <a class="card" href="https://aigirlguides.com/products/seduced-ai"><b>Seduced AI</b><span>Presets in place of prompt writing.</span><small>9.0 / 10</small></a>
+    <a class="card" href="https://aigirlguides.com/products/pixai"><b>PixAI</b><span>An anime art platform with shared community models.</span><small>8.4 / 10</small></a>
+    <a class="card" href="https://aigirlguides.com/products/tensor-art-nsfw"><b>TensorArt</b><span>A marketplace holding thousands of models.</span><small>8.3 / 10</small></a>
+    <a class="card" href="https://aigirlguides.com/products/unstable-diffusion"><b>Unstable Diffusion</b><span>A community-run generator.</span><small>8.2 / 10</small></a>
+    <a class="card" href="https://aigirlguides.com/products/dezgo-nsfw"><b>Dezgo</b><span>Direct prompt control across several models.</span><small>8.0 / 10</small></a>
+  </div>
+</section>
+
+<section class="group" id="guides">
+  <div class="group-head"><h2>Guides</h2><span class="count"></span></div>
+  <p class="group-note">What to know before you sign up, pay or delete.</p>
+  <div class="cards">
+    <a class="card" href="https://aigirlguides.com/blog/ai-girlfriend-memory-explained"><b>Why your AI girlfriend forgets you</b><span>Context windows, long-term memory and how to test both.</span></a>
+    <a class="card" href="https://aigirlguides.com/blog/discreet-billing-explained"><b>How charges appear on your statement</b><span>What discreet billing means and how to check before paying.</span></a>
+    <a class="card" href="https://aigirlguides.com/blog/what-happens-when-you-delete-your-chats"><b>What happens when you delete your chats</b><span>Soft deletes, backups and making a deletion request stick.</span></a>
+    <a class="card" href="https://aigirlguides.com/blog/age-verification-and-ai-companions"><b>Age verification and AI companions</b><span>How the new 18+ checks work and what they mean for privacy.</span></a>
+    <a class="card" href="https://aigirlguides.com/blog/credits-vs-unlimited-plans"><b>Credits or an unlimited plan?</b><span>How to estimate your usage and avoid overpaying.</span></a>
+    <a class="card" href="https://aigirlguides.com/blog/ai-voice-companions-2026"><b>AI voice companions in 2026</b><span>Realism, latency and the uncanny valley.</span></a>
+    <a class="card" href="https://aigirlguides.com/blog/long-form-roleplay-that-doesnt-break"><b>Long-form roleplay that doesn't break</b><span>Set up, steer and rescue a long story.</span></a>
+    <a class="card" href="https://aigirlguides.com/blog/designing-a-believable-companion-persona"><b>Designing a believable persona</b><span>Six traits that make a character feel real.</span></a>
+    <a class="card" href="https://aigirlguides.com/blog/character-consistency-in-nsfw-generators"><b>Keeping one character across images</b><span>Seeds, reference images, LoRAs and character sheets.</span></a>
+  </div>
+</section>
+
+<section class="group" id="about">
+  <div class="group-head"><h2>About</h2><span class="count"></span></div>
+  <p class="group-note">Who writes the reviews and how to reach them.</p>
+  <div class="cards">
+    <a class="card" href="https://aigirlguides.com/about-our-authors"><b>Authors and testing method</b><span>How apps are bought, tested and scored.</span></a>
+    <a class="card" href="https://aigirlguides.com/blog"><b>Blog</b><span>Every article, newest included.</span></a>
+    <a class="card" href="https://aigirlguides.com/contact"><b>Contact</b><span>Report an error or suggest an app.</span></a>
+    <a class="card" href="https://aigirlguides.com/disclaimer"><b>Disclaimer</b><span>Editorial independence and accuracy.</span></a>
+  </div>
+</section>
+</div>
+</main>
+
+<footer><div class="wrap">
+  <p>For adults 18+ only. Apps listed here are third-party services with their own terms and privacy policies.</p>
+  <p><a href="https://aigirlguides.com/">aigirlguides.com</a> · <a href="https://aigirlguides.com/privacy">Privacy</a> · <a href="https://aigirlguides.com/terms">Terms</a></p>
+</div></footer>
+
+<script>
+(function () {
+  // Age check, remembered in this browser
+  var gate = document.getElementById('gate'), ok = false;
+  try { ok = localStorage.getItem('adult') === '1'; } catch (e) {}
+  if (!ok) gate.showModal();
+  gate.addEventListener('cancel', function (e) { e.preventDefault(); });
+  // Some browsers close on a second Esc regardless, so reopen until confirmed
+  gate.addEventListener('close', function () { if (!ok) gate.showModal(); });
+  document.getElementById('enter').addEventListener('click', function () {
+    ok = true;
+    try { localStorage.setItem('adult', '1'); } catch (e) {}
+    gate.close();
+  });
+
+  // On name.github.io the GitHub link points to github.com/name by itself
+  var host = location.hostname.match(/^([\w-]+)\.github\.io$/);
+  if (host) document.getElementById('github').href = 'https://github.com/' + host[1];
+
+  // Sorting. Apps without a fixed price always go last.
+  var body = document.querySelector('#table tbody');
+  document.querySelectorAll('#table button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var th = b.closest('th'), key = b.dataset.key, now = th.getAttribute('aria-sort');
+      var dir = now ? (now === 'ascending' ? 'descending' : 'ascending') : (key === 'price' ? 'ascending' : 'descending');
+      document.querySelectorAll('#table thead th').forEach(function (x) { x.removeAttribute('aria-sort'); });
+      th.setAttribute('aria-sort', dir);
+      Array.from(body.rows).sort(function (a, c) {
+        var x = a.dataset[key], y = c.dataset[key];
+        if (!x || !y) return (x ? 0 : 1) - (y ? 0 : 1);
+        return dir === 'ascending' ? x - y : y - x;
+      }).forEach(function (r) { body.appendChild(r); });
+    });
+  });
+
+  // Filter
+  var input = document.getElementById('filter'), meta = document.getElementById('meta');
+  var groups = document.querySelectorAll('.group');
+  function run() {
+    var terms = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean), total = 0;
+    groups.forEach(function (g) {
+      var cards = g.querySelectorAll('.card'), hits = 0;
+      cards.forEach(function (c) {
+        var text = c.textContent.toLowerCase();
+        c.hidden = !terms.every(function (t) { return text.includes(t); });
+        if (!c.hidden) hits++;
+      });
+      g.hidden = !hits;
+      g.querySelector('.count').textContent = (hits < cards.length ? hits + ' of ' : '') + cards.length;
+      total += hits;
+    });
+    meta.textContent = !terms.length ? '' : total ? total + (total === 1 ? ' match' : ' matches') : 'Nothing matches. Try "voice", "free" or "anime".';
+  }
+  input.addEventListener('input', run);
+  input.addEventListener('keydown', function (e) { if (e.key === 'Escape') { input.value = ''; run(); } });
+  document.querySelectorAll('.links a').forEach(function (a) {
+    a.addEventListener('click', function () { input.value = ''; run(); });
+  });
+  run();
+})();
+</script>
+</body>
+</html>
